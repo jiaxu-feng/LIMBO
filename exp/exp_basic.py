@@ -1,6 +1,6 @@
 import os
 import torch
-from models import Air_DualODE
+from models import LIMBO
 from torch.utils.tensorboard import SummaryWriter
 
 
@@ -8,7 +8,7 @@ class Exp_Basic(object):
     def __init__(self, args):
         self.args = args
         self.model_dict = {
-            "Air-DualODE": Air_DualODE,
+            "LIMBO": LIMBO,
         }
         self.device = self._acquire_device(args.GPU)
         self.model = self._build_model().to(self.device)

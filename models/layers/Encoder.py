@@ -5,7 +5,7 @@ from typing import Optional
 from torch.nn.modules.rnn import GRU
 
 
-class Coeff_Estimator_new(nn.Module):
+class Coeff_Estimator(nn.Module):
     # diffusion coefficient: BxNx1
     # boundary condition: BxNx1
     def __init__(self, input_dim, coeff_dim, num_nodes, rnn_dim, n_layers):

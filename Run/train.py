@@ -2,10 +2,10 @@ import sys
 import yaml
 import os
 
-gpu_list = "0,1,2,3,4,5,6,7"  # GPU lst
+gpu_list = "0,1,2,3"  # GPU lst
 device_map = {gpu: i for i, gpu in enumerate(gpu_list.split(','))}
 os.environ["CUDA_VISIBLE_DEVICES"] = gpu_list
-sys.path.append('../../Air-DualODE')
+sys.path.append('../limbo')
 
 import argparse
 import torch
@@ -15,11 +15,11 @@ from exp.exp_air import Exp_Air_Pollution
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Air-DualODE')
+    parser = argparse.ArgumentParser(description='LIMBO')
 
-    parser.add_argument('--config_filename', type=str, default='../Model_Config/basic_config.yaml', help='Configuration yaml file')
+    parser.add_argument('--config_filename', type=str, default='Model_Config/LIMBO_config.yaml', help='Configuration yaml file')
     parser.add_argument('--itr', type=int, default=1, help='Number of experiments.')
-    parser.add_argument('--random_seed', type=int, default=2024, help='Random seed.')
+    parser.add_argument('--random_seed', type=int, default=2025, help='Random seed.')
     parser.add_argument('--des', type=str, help="description of experiment.")
     args, unknown = parser.parse_known_args()
     unknown = parsing_syntax(unknown)

@@ -38,7 +38,7 @@ class ODEFunc(nn.Module):
         self._filter_type = filter_type
 
         self.adj_mx = adj_mx
-        self.edge_index = torch.tensor(edge_index, dtype=torch.int64).to(self.device)
+        self.edge_index = edge_index.to(torch.int64)
         self.edge_attr = edge_attr
         self.K_neighbour = K_neighbour
 

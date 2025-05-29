@@ -5,12 +5,13 @@ import os
 import time
 import warnings
 import numpy as np
+from tqdm import tqdm
 from utils.utils import get_logger, load_graph_data
 from Data_Provider.data_factory import data_provider
 from utils.metrics import *
 from utils.tools import EarlyStopping, count_parameters
 
-warnings.filterwarnings('ignore')
+# warnings.filterwarnings('ignore')
 
 class Exp_Air_Pollution(Exp_Basic):
     def __init__(self, args):
@@ -52,7 +53,6 @@ class Exp_Air_Pollution(Exp_Basic):
         if self.args.GPU.use_multi_gpu and self.args.GPU.use_gpu:
             model = nn.DataParallel(model, device_ids=self.args.GPU.device_ids)
         return model
-        
 
     def _get_data(self, flag):
         data_set, data_loader = data_provider(self.args, flag)
@@ -82,7 +82,7 @@ class Exp_Air_Pollution(Exp_Basic):
                                                                epochs=self.args.train.epochs,
                                                                max_lr=self.args.train.lr)
         else:
-            lr_scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=3, verbose=True)
+            lr_scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=3)
         return lr_scheduler
 
     def vali(self, vali_data, vali_loader, epoch_num, save=False):
@@ -130,7 +130,11 @@ class Exp_Air_Pollution(Exp_Basic):
         self.inverse_transform = train_data.inverse_transform
         self.criterion = self._select_criterion()
 
-        model_save_path = os.path.join(self.args.checkpoints, self.model.setting)
+        model_save_path = os.path.join(
+            self.args.checkpoints, 
+            self.model.module.setting if isinstance(self.model, nn.DataParallel) else self.model.setting
+        )
+
         if not os.path.exists(model_save_path):
             os.makedirs(model_save_path)
         optimizer = self._select_optimizer()
@@ -151,7 +155,7 @@ class Exp_Air_Pollution(Exp_Basic):
 
             losses = []
             iter_count = 0
-            for i, (batch_x, batch_y) in enumerate(train_loader):
+            for i, (batch_x, batch_y) in enumerate(tqdm(train_loader, desc="Training", leave=True)):
                 iter_count += 1
                 optimizer.zero_grad()
 
@@ -281,4 +285,8 @@ class Exp_Air_Pollution(Exp_Basic):
             loss += pred_loss
         if self.args.model.loss.cl_loss:
             loss += self.args.model.loss.cl_coeff * self.model.loss_CL
+            # print(self.model.loss_CL)
+        if self.args.model.loss.limbo_loss:
+            loss += self.args.model.loss.limbo_coeff * self.model.loss_limbo
+            # print(self.model.loss_limbo)
         return loss

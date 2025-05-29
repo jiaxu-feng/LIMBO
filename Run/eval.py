@@ -22,10 +22,10 @@ def get_mean_std(data_list):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Air-DualODE')
 
-    parser.add_argument('--config_filename', type=str, default='../Model_Config/basic_config.yaml', help='Configuration yaml file')
+    parser.add_argument('--config_filename', type=str, default='Model_Config/KnowAir/LIMBO_config.yaml', help='Configuration yaml file')
     parser.add_argument('--itr', type=int, default=1, help='Number of experiments.')
-    parser.add_argument('--random_seed', type=int, default=2024, help='Random seed.')
-    parser.add_argument('--des', type=str, help="description of experiment.")
+    parser.add_argument('--random_seed', type=int, default=2025, help='Random seed.')
+    parser.add_argument('--des', type=str, default=1, help="description of experiment.")
     parser.add_argument("--report_filepath", type=str, default=None, help="evaluation report output")
     parser.add_argument("--save_results", type=bool, default=False, help="whether to save results")
     parser.add_argument("--save_plots", type=bool, default=False, help="whether to save plots")
@@ -73,18 +73,18 @@ if __name__ == '__main__':
     mape_list = np.array(mape_list)
     rmse_list = np.array(rmse_list)
 
-    seq_len = [(0, 8), (8, 16), (16, 24)]  # seq_len * 3小时（3小时一个点）
+    seq_len = [(0, 8), (8, 16), (16, 24), (0, 24)]  # seq_len * 3小时（3小时一个点）
     output_text = ''
-    output_text += '--------- Air-DualODE Final Results ------------\n'
+    output_text += '--------- LIMBO Final Results ------------\n'
     for i, (start, end) in enumerate(seq_len):
-        output_text += 'Evaluation seq {}h-{}h:\n'.format(start, end)
+        output_text += 'Evaluation seq {}h-{}h:\n'.format(start * 3, end * 3)
         output_text += 'MAE | mean: {:.4f} std: {:.4f}\n'.format(get_mean_std(mae_list[:, i])[0],
                                                                  get_mean_std(mae_list[:, i])[1])
-        output_text += 'MAPE | mean: {:.4f} std: {:.4f}\n'.format(get_mean_std(mape_list[:, i])[0],
+        output_text += 'SMAPE | mean: {:.4f} std: {:.4f}\n'.format(get_mean_std(mape_list[:, i])[0],
                                                                   get_mean_std(mape_list[:, i])[1])
         output_text += 'RMSE | mean: {:.4f} std: {:.4f}\n\n'.format(get_mean_std(rmse_list[:, i])[0],
                                                                     get_mean_std(rmse_list[:, i])[1])
 
     # Write the output text to a file
-    with open('logs/air-dualode_results.txt', 'a') as file:
+    with open('logs/limbo_results.txt', 'a') as file:
         file.write(output_text)

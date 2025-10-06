@@ -22,7 +22,7 @@ def get_mean_std(data_list):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Air-DualODE')
 
-    parser.add_argument('--config_filename', type=str, default='Model_Config/KnowAir/LIMBO_config.yaml', help='Configuration yaml file')
+    parser.add_argument('--config_filename', type=str, default='Model_Config/LIMBO_config.yaml', help='Configuration yaml file')
     parser.add_argument('--itr', type=int, default=1, help='Number of experiments.')
     parser.add_argument('--random_seed', type=int, default=2025, help='Random seed.')
     parser.add_argument('--des', type=str, default=1, help="description of experiment.")

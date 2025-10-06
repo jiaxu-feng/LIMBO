@@ -13,4 +13,12 @@ Air pollution, a critical issue tied to urban life, is governed by complex physi
 
 ![architecture](./fig/limbo.png)
 
-[Acknowledgement] This project builds upon the foundational framework of [Air-DualODE](https://github.com/decisionintelligence/Air-DualODE).
+## Training & Evaluation
+
+```python
+python Run/train.py --config_filename Model_Config/LIMBO_config.yaml --des 1
+python Run/eval.py --config_filename Model_Config/LIMBO_config.yaml --des 1
+```
+
+## Acknowledgement
+This project builds upon the foundational framework of [Air-DualODE](https://github.com/decisionintelligence/Air-DualODE).

@@ -11,7 +11,7 @@ Air pollution, a critical issue tied to urban life, is governed by complex physi
 
 <br>
 
-![architecture](./fig/limbo.png)
+![architecture](./fig/limbo_new.png)
 
 ## Training & Evaluation
 
